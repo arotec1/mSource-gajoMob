@@ -1,0 +1,174 @@
+/* wijmo grid custom */
+.wj-flexgrid {
+    border:none;
+    font-size: 16px;
+}
+.wj-cells .wj-cell:hover {
+    overflow: visible;
+    z-index: 6;
+    color: black;
+    text-shadow:
+        /* many shadows blur out the area around the text */
+            0 0 1px white,
+            0 0 2px white,
+            0 0 3px white,
+            0 0 4px white,
+            0 0 5px white,
+            0 0 6px white,
+            0 0 7px white,
+            0 0 8px white,
+            0 0 9px white,
+            0 0 10px white
+}
+
+/* prevent overflowing over the headers */
+.wj-rowheaders,
+.wj-colheaders,
+.wj-topleft {
+    z-index: 7;
+}
+.tile-header-text {
+    display: flex;
+    justify-content: center;
+    text-align:center;
+    padding: 10px;
+    font-size: 30px;
+    font-weight:bold;
+    background-color:#cbf5ff;
+    color:white;
+}
+
+.wj-flexgrid .wj-cells .wj-row:hover .wj-cell:not(.wj-state-selected):not(.wj-state-multi-selected) {
+    background: #e0d8f2;
+    color: #7d5bbc;
+    font-weight:bold;
+}
+.wj-cells .wj-cell.wj-state-multi-selected{
+    background: #e3f0fd;
+    color: #466fb9;
+}
+.wj-cells .wj-cell.wj-state-selected{
+    background: #e3f0fd;
+    color: #466fb9;
+}
+
+.wj-flexgrid .wj-cell {
+    text-align:center;
+    padding: 15px 0;
+}
+
+.wj-row-headers {
+    border:none;
+}
+
+.wj-column-header {
+    border-bottom : 1px solid #dadada;
+    border-right:none;
+}
+
+.wj-cell:not(.wj-column-header) {
+    border-right: none;
+    border-bottom : 1px solid #dadada;
+}
+.wj-cell.wj-header{
+    border-bottom : 1px solid #dadada;
+}
+
+.hdr-tip {
+    background: black;
+    color: lightblue;
+    padding: 1em;
+    margin: .5em;
+    border-radius: 1em;
+}
+
+.hdr-tip .col-header {
+    color: #e1d8f1;
+    font-weight: bold;
+}
+
+
+/* wijmo chart custom */
+.wj-flexchart{
+    border:none;
+}
+
+.wj-flexchart .wj-axis-x .wj-title, .wj-flexchart .wj-axis-y .wj-title,
+.wj-flexchart .wj-label, .wj-flexchart .wj-data-label{
+    fill: #c0c0c0;
+}
+.wj-flexchart .wj-data-label{
+    fill:#000 !important;
+}
+.wj-flexchart .wj-data-label-border{
+    fill: rgb(179, 157, 219) !important;
+    opacity: .5;
+}
+.wj-data-label {
+    font-size: 10px;
+}
+.wj-flexchart .wj-axis-x,
+.wj-flexchart .wj-axis-y{
+    font-size: 10px;
+    font-style: normal;
+    opacity: .9;
+    color:#ccc !important;
+    fill:#ccc !important;
+}
+.wj-flexchart .wj-axis-x .wj-title,
+.wj-flexchart .wj-axis-y .wj-title {
+    font-size: 10px;
+    font-style: normal;
+    opacity: .9;
+}
+.wj-tooltip {
+    padding: 5px;
+    color: #fff;
+    background: rgba(30, 30, 30, 0.8);
+    font-size: 12px;
+}
+.wj-gauge .wj-pointer, .wj-gauge .wj-needle {
+    fill: #444;
+    stroke:  #444;
+}
+.wj-gauge .wj-needle .wj-inner-needle-cap {
+    fill:  #444;
+}
+
+/* ==========================
+       스크롤바 css 부분
+============================= */
+::-webkit-scrollbar {
+    width: 7px;  /* 세로축 스크롤바 길이 */
+    height: 7px;  /* 가로축 스크롤바 길이 */
+}
+::-webkit-scrollbar-track {
+    background-color: lightblue;
+}
+::-webkit-scrollbar-track-piece {
+    background-color: #fff;
+}
+::-webkit-scrollbar-thumb {
+    border-radius: 5px;
+    background-color: #cfd6dc;
+}
+::-webkit-scrollbar-button {
+    background-color: #ededf1;
+    width: 1px;
+    height: 1px;
+}
+::-webkit-scrollbar-button:start {
+    background-color: #ccc; /* Top, Left 방향의 이동버튼 */
+}
+::-webkit-scrollbar-button:end {
+    background-color: #ccc; /* Bottom, Right 방향의 이동버튼 */
+}
+
+.wj-cell.wj-header {
+    background: #F5F7F8;
+    color: #444;
+    font-weight: bold;
+}
+.wj-cell.wj-alt {
+    background: #F8FBFE;
+}

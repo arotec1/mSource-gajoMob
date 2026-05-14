@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="arotec.gajoMob.mapper">
+    <!-- 태그목록데이터 -->
+    <select id="getTag" resultType="hashMap">SELECT * FROM tb_rstag limit 20 </select>
+
+    <select id="getSession" parameterType="hashMap" resultType="hashMap">
+        <![CDATA[
+            SELECT USER_ID, USER_NM, INST_NM, DEPT_NM FROM tb_user_info WHERE user_id = '${id}' AND user_pswd = SHA2('${pw}', 256) limit 1
+        ]]>
+    </select>
+
+    <select id="getAlarm" parameterType="hashMap" resultType="hashMap">
+        <![CDATA[
+            SELECT rsmi.log_time, rsmi.val, tag.tagsn, tag.tag_desc, tag.gt_code, tag.br_code, tag.kn_code FROM
+                (
+                    SELECT tagsn, tag_desc, gt_code, br_code, kn_code FROM tb_rstag
+                ) tag
+                    INNER JOIN (
+                    SELECT log_time, tagsn, val FROM tb_rs01mi
+                    WHERE LOG_TIME >= CONCAT(DATE_FORMAT(DATE_SUB(NOW(), INTERVAL ${alarmDate} DAY), '%Y%m%d'),'0000') AND
+                        LOG_TIME <= CONCAT(DATE_FORMAT(NOW(), '%Y%m%d'),'2359') AND val != 0 AND
+                                TAGSN IN (200715,200717,200719,200723,200721)
+                ) rsmi ON tag.tagsn = rsmi.tagsn
+            ORDER BY rsmi.log_time DESC
+        ]]>
+    </select>
+
+</mapper>
